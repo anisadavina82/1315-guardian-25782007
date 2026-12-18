@@ -1,0 +1,57 @@
+all:
+
+  vars:
+
+    ansible_user: davina
+
+    ansible_password: davina
+
+    ansible_become: true
+
+    ansible_become_method: enable
+
+    ansible_become_password: davina
+
+    ansible_connection: ansible.netcommon.network_cli
+
+    ansible_network_os: cisco.ios.ios
+
+
+  children:
+
+    routers:
+
+      hosts:
+
+        R1:
+
+          ansible_host: 192.168.7.2
+
+
+    switches:
+
+      hosts:
+
+        CORE:
+
+          ansible_host: 192.168.7.8
+
+        S1:
+
+          ansible_host: 192.168.7.3
+
+        S2:
+
+          ansible_host: 192.168.7.4
+
+        S3:
+
+          ansible_host: 192.168.7.5
+
+        S4:
+
+          ansible_host: 192.168.7.6
+
+        S5:
+
+          ansible_host: 192.168.7.7
